@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alon Levy — Data &amp; AI Solutions Architect</title>
+  <meta name="description" content="Alon Levy, MBA, PMI-RMP, CISA — Data & AI Solutions Architect specializing in Microsoft Fabric, Azure, Lakehouse architectures, Agentic AI, and executive AI workshops." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0b192c;
+      --ink-soft: #334155;
+      --muted: #52637a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --accent: #0e7490;
+      --accent-bright: #06b6d4;
+      --accent-soft: #ecfeff;
+
+      /* Strict 3-size body discipline */
+      --text-heading: clamp(1.5rem, 2.4vw, 2rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --radius: 14px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 25, 44, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--accent-bright); font-weight: 700; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-cta {
+      background: var(--accent-bright);
+      color: #042f2e;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-cta:hover { background: #22d3ee; transform: translateY(-1px); color: #042f2e; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(14, 116, 144, 0.22), transparent 50%),
+        linear-gradient(155deg, #071221 0%, #0b192c 55%, #112a46 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem 4rem;
+      border-bottom: 3px solid var(--accent-bright);
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-creds {
+      display: inline-block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #a5f3fc;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+      margin: 0 auto 1.25rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #67e8f9, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.125rem;
+      color: #cbd5e1;
+      max-width: 58ch;
+      margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent-bright);
+      color: #06283d;
+    }
+    .btn-primary:hover { background: #22d3ee; transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.45); }
+
+    /* Sections */
+    .section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    .section-head {
+      margin-bottom: 2rem;
+    }
+    .section-kicker {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .section-head h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .section-head p {
+      color: var(--ink-soft);
+      max-width: 64ch;
+      margin-top: 0.5rem;
+    }
+
+    /* Proof Strip */
+    .proof-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .proof-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .proof-item {
+      padding: 1rem 1.1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--bg);
+      border-radius: 0 10px 10px 0;
+    }
+    .proof-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .proof-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-soft);
+      margin-top: 0.25rem;
+    }
+
+    /* Interactive Case Study Workbench */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .case-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(11, 25, 44, 0.05);
+    }
+    .case-panel.active { display: grid; grid-template-columns: 1.1fr 0.9fr; }
+    .case-body { padding: 2rem; }
+    .case-tag {
+      display: inline-block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .case-body h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+    .case-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .case-list strong { color: var(--ink); }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.35rem;
+    }
+    .pill {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .case-diagram {
+      background: linear-gradient(160deg, #0b192c 0%, #132a46 100%);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #e2e8f0;
+      border-left: 1px solid var(--border);
+    }
+    .diagram-caption {
+      font-size: var(--text-sm);
+      color: #94a3b8;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+    .case-diagram svg { width: 100%; height: auto; display: block; }
+
+    /* Workshops & Instructing */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+    .card p { color: var(--ink-soft); }
+    .card-meta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Core Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    /* Contact / Downloads Footer */
+    .cta-band {
+      background: linear-gradient(150deg, #0b192c 0%, #12344d 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2.75rem 2rem;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+    .cta-band p {
+      color: #cbd5e1;
+      max-width: 56ch;
+      margin: 0 auto 1.6rem;
+    }
+    .footer-note {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .case-panel.active { grid-template-columns: 1fr; }
+      .case-diagram { border-left: none; border-top: 1px solid var(--border); }
+      .workshop-grid { grid-template-columns: 1fr; }
+      .cap-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .hero { padding: 3.25rem 1.25rem 2.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">Alon Levy<span>.</span></a>
+      <div class="nav-links">
+        <a href="#work">Case Studies</a>
+        <a href="#workshops">AI Workshops</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="assets/Alon-Levy-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-creds">MBA · PMI-RMP® · CISA® · Dual Israeli &amp; EU Citizenship</div>
+        <h1>Enterprise Data &amp; <em>AI Solutions Architect</em></h1>
+        <p class="hero-sub">
+          19 years bridging cloud data architecture, hands-on engineering, and executive AI adoption—shipping lakehouse platforms, production ERP software, and agentic workflows.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore Recent Architecture Work</a>
+          <a class="btn btn-ghost" href="assets/Alon-Levy-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <a class="btn btn-ghost" href="assets/Alon-Levy-Portfolio.pdf" target="_blank" rel="noopener">1-Page Portfolio PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-label="Key metrics">
+      <div class="proof-grid">
+        <div class="proof-item">
+          <div class="proof-num">&gt;90%</div>
+          <div class="proof-desc">Faster IoT file retrieval across ~400K daily telemetry messages</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">19 Years</div>
+          <div class="proof-desc">Enterprise architecture, data engineering, risk &amp; program leadership</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">MS Focus Group</div>
+          <div class="proof-desc">Direct enterprise advisor to Microsoft's Fabric product teams</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">Hands-On Builder</div>
+          <div class="proof-desc">Live production Operations ERP + multi-agent AI engineering pipeline</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head">
+        <div class="section-kicker">Selected Recent Highlights — Past 12 Months Only</div>
+        <h2>Architecture &amp; Production Systems</h2>
+        <p>Anonymized case studies from the past year demonstrating end-to-end delivery across enterprise data platforms, custom operational software, and agentic AI. Full 19-year track record available in the CV.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Architecture case studies">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-iot" id="tab-iot">1. Enterprise Lakehouse &amp; IoT</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-erp" id="tab-erp">2. Production Operations ERP</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai">3. Agentic AI &amp; Presales</button>
+      </div>
+
+      <!-- Case Study 1 -->
+      <article id="panel-iot" class="case-panel active" role="tabpanel" aria-labelledby="tab-iot">
+        <div class="case-body">
+          <span class="case-tag">Global Shipping · Enterprise Scale</span>
+          <h3>Enterprise Data Platform &amp; High-Volume IoT Optimization</h3>
+          <ul class="case-list">
+            <li><strong>Challenge:</strong> Unify operational, commercial, IoT, and analytical workloads while modernizing legacy SQL Server and Azure Synapse pipelines under strict enterprise governance.</li>
+            <li><strong>Architecture &amp; Delivery:</strong> Co-designed scalable Lakehouse and Data Mesh patterns on Microsoft Fabric and Azure (Delta Lake, Materialized Lake Views, Direct Lake semantic models), with standardized environment isolation, configuration-as-code access governance, and automated GitHub/Azure DevOps releases. Led geospatial benchmarks comparing Fabric Eventhouse/KQL against distributed Spark.</li>
+            <li><strong>Business Impact:</strong> Redesigned high-volume IoT telemetry ingestion (~400,000 daily messages), <strong>cutting file retrieval time by over 90%</strong> and materially improving throughput and analytical latency.</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Microsoft Fabric</span>
+            <span class="pill">OneLake &amp; Delta Lake</span>
+            <span class="pill">Azure PaaS</span>
+            <span class="pill">PySpark / SQL</span>
+            <span class="pill">Eventhouse / KQL</span>
+            <span class="pill">Direct Lake</span>
+          </div>
+        </div>
+        <div class="case-diagram">
+          <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enterprise Lakehouse and IoT Architecture Diagram">
+            <rect x="14" y="20" width="110" height="52" rx="8" fill="#173454" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="69" y="43" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">IoT Telemetry</text>
+            <text x="69" y="59" fill="#94a3b8" font-size="10" text-anchor="middle">~400K msgs / day</text>
+
+            <rect x="14" y="102" width="110" height="52" rx="8" fill="#173454" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="69" y="125" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">ERP &amp; Commercial</text>
+            <text x="69" y="141" fill="#94a3b8" font-size="10" text-anchor="middle">SQL / APIs / Legacy</text>
+
+            <rect x="158" y="34" width="116" height="106" rx="10" fill="#0e7490" fill-opacity="0.28" stroke="#06b6d4" stroke-width="1.8"/>
+            <text x="216" y="60" fill="#67e8f9" font-size="11" font-weight="700" text-anchor="middle">Microsoft Fabric</text>
+            <text x="216" y="80" fill="#fff" font-size="10.5" text-anchor="middle">OneLake / Delta Lake</text>
+            <text x="216" y="98" fill="#cbd5e1" font-size="10" text-anchor="middle">Eventhouse / KQL</text>
+            <text x="216" y="116" fill="#cbd5e1" font-size="10" text-anchor="middle">PySpark &amp; MLVs</text>
+
+            <rect x="304" y="20" width="102" height="52" rx="8" fill="#173454" stroke="#22d3ee" stroke-width="1.5"/>
+            <text x="355" y="43" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Direct Lake BI</text>
+            <text x="355" y="59" fill="#94a3b8" font-size="10" text-anchor="middle">Semantic Models</text>
+
+            <rect x="304" y="102" width="102" height="52" rx="8" fill="#173454" stroke="#22d3ee" stroke-width="1.5"/>
+            <text x="355" y="125" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">AI &amp; Copilot</text>
+            <text x="355" y="141" fill="#94a3b8" font-size="10" text-anchor="middle">Governed Agents</text>
+
+            <rect x="14" y="192" width="392" height="54" rx="8" fill="#0f253e" stroke="#475569" stroke-dasharray="4 4"/>
+            <text x="210" y="215" fill="#a5f3fc" font-size="11" font-weight="700" text-anchor="middle">Governance, Security Boundaries &amp; CI/CD Automation</text>
+            <text x="210" y="232" fill="#94a3b8" font-size="10" text-anchor="middle">Config-as-Code Access · Env Isolation · GitHub &amp; Azure DevOps Releases</text>
+
+            <path d="M124 46 L156 68" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M124 128 L156 106" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M274 68 L302 46" stroke="#22d3ee" stroke-width="1.8"/>
+            <path d="M274 106 L302 128" stroke="#22d3ee" stroke-width="1.8"/>
+          </svg>
+          <div class="diagram-caption">High-level reference pattern — &gt;90% faster IoT retrieval &amp; governed lakehouse consumption</div>
+        </div>
+      </article>
+
+      <!-- Case Study 2 -->
+      <article id="panel-erp" class="case-panel" role="tabpanel" aria-labelledby="tab-erp">
+        <div class="case-body">
+          <span class="case-tag">Architecture &amp; Engineering Firm · Independent Build</span>
+          <h3>Custom Production Operations ERP &amp; Embedded AI Assistant</h3>
+          <ul class="case-list">
+            <li><strong>Challenge:</strong> Replace fragmented spreadsheets and legacy workflows with a single secure, auditable operational platform spanning finance, project permitting, and workforce operations.</li>
+            <li><strong>Architecture &amp; Delivery:</strong> Architected, built, and deployed a full-stack production ERP covering projects &amp; permitting, CRM, cumulative progress billing, timesheets, leave balances, retroactive approval chains, and immutable audit trails—with 5-role RBAC, Microsoft Entra SSO, cloud object storage, and an embedded semantic search / AI assistant.</li>
+            <li><strong>Business Impact:</strong> Live daily production platform eliminating manual billing and timesheet bottlenecks while shipping zero-regression updates via automated end-to-end quality gates and multi-agent engineering workflows.</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Full-Stack ERP</span>
+            <span class="pill">5-Role RBAC</span>
+            <span class="pill">Microsoft Entra SSO</span>
+            <span class="pill">Cloud Object Storage</span>
+            <span class="pill">Semantic Search / AI</span>
+            <span class="pill">Gated CI/CD</span>
+          </div>
+        </div>
+        <div class="case-diagram">
+          <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production Operations ERP Architecture Diagram">
+            <rect x="14" y="18" width="392" height="44" rx="8" fill="#173454" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="210" y="45" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Microsoft Entra SSO  ·  5-Role RBAC  ·  Immutable Audit Trail</text>
+
+            <rect x="14" y="84" width="122" height="68" rx="8" fill="#0e7490" fill-opacity="0.25" stroke="#06b6d4"/>
+            <text x="75" y="110" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Projects &amp; CRM</text>
+            <text x="75" y="128" fill="#cbd5e1" font-size="10" text-anchor="middle">Permitting &amp; Tasks</text>
+
+            <rect x="149" y="84" width="122" height="68" rx="8" fill="#0e7490" fill-opacity="0.25" stroke="#06b6d4"/>
+            <text x="210" y="110" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">AR Progress Billing</text>
+            <text x="210" y="128" fill="#cbd5e1" font-size="10" text-anchor="middle">Approvals &amp; Finance</text>
+
+            <rect x="284" y="84" width="122" height="68" rx="8" fill="#0e7490" fill-opacity="0.25" stroke="#06b6d4"/>
+            <text x="345" y="110" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Timesheets &amp; HR</text>
+            <text x="345" y="128" fill="#cbd5e1" font-size="10" text-anchor="middle">Leave &amp; Retroactive</text>
+
+            <rect x="14" y="176" width="190" height="66" rx="8" fill="#173454" stroke="#22d3ee"/>
+            <text x="109" y="203" fill="#67e8f9" font-size="11" font-weight="700" text-anchor="middle">Embedded AI Assistant</text>
+            <text x="109" y="221" fill="#cbd5e1" font-size="10" text-anchor="middle">Semantic Search over ERP Data</text>
+
+            <rect x="216" y="176" width="190" height="66" rx="8" fill="#173454" stroke="#475569"/>
+            <text x="311" y="203" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Automated Quality Gates</text>
+            <text x="311" y="221" fill="#94a3b8" font-size="10" text-anchor="middle">E2E Tests · Cloud Storage · Releases</text>
+          </svg>
+          <div class="diagram-caption">Production system engineered &amp; shipped end-to-end with multi-agent workflows</div>
+        </div>
+      </article>
+
+      <!-- Case Study 3 -->
+      <article id="panel-ai" class="case-panel" role="tabpanel" aria-labelledby="tab-ai">
+        <div class="case-body">
+          <span class="case-tag">Enterprise &amp; Multi-Industry Consulting</span>
+          <h3>Agentic AI Engineering, RAG &amp; Presales Advisory</h3>
+          <ul class="case-list">
+            <li><strong>Challenge:</strong> Accelerate engineering delivery and institutional knowledge access while guiding enterprise clients from fragmented legacy estates to governed, AI-ready cloud data platforms.</li>
+            <li><strong>Architecture &amp; Delivery:</strong> Built a production RAG knowledge agent with persistent memory over corporate documentation; pioneered agentic coding workflows, reusable engineering skills, and automated code review. Led end-to-end presales engagements—discovery, architecture blueprints, capacity sizing, POCs, SOWs, and RLS security across finance, shipping, manufacturing, retail, and high-tech.</li>
+            <li><strong>Business Impact:</strong> Lifted engineering velocity and code quality across teams, cut institutional knowledge search time, and enabled global business-unit analysts to adopt self-service analytics and AI tools.</li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Agentic AI &amp; RAG</span>
+            <span class="pill">Persistent Memory</span>
+            <span class="pill">Snowflake &amp; Databricks</span>
+            <span class="pill">Presales &amp; SOWs</span>
+            <span class="pill">Capacity Sizing</span>
+            <span class="pill">RLS Governance</span>
+          </div>
+        </div>
+        <div class="case-diagram">
+          <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agentic AI and RAG Architecture Diagram">
+            <rect x="20" y="24" width="160" height="58" rx="8" fill="#173454" stroke="#38bdf8"/>
+            <text x="100" y="49" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Enterprise Docs &amp; Data</text>
+            <text x="100" y="66" fill="#94a3b8" font-size="10" text-anchor="middle">Governed Knowledge Layer</text>
+
+            <rect x="240" y="24" width="160" height="58" rx="8" fill="#173454" stroke="#38bdf8"/>
+            <text x="320" y="49" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Reusable Agent Skills</text>
+            <text x="320" y="66" fill="#94a3b8" font-size="10" text-anchor="middle">Code Review &amp; CI/CD</text>
+
+            <rect x="90" y="114" width="240" height="62" rx="10" fill="#0e7490" fill-opacity="0.3" stroke="#06b6d4" stroke-width="1.8"/>
+            <text x="210" y="140" fill="#67e8f9" font-size="11.5" font-weight="700" text-anchor="middle">Agentic Orchestration &amp; RAG</text>
+            <text x="210" y="159" fill="#e2e8f0" font-size="10" text-anchor="middle">Persistent Memory · Guardrails · Evaluation</text>
+
+            <rect x="20" y="204" width="380" height="44" rx="8" fill="#0f253e" stroke="#22d3ee"/>
+            <text x="210" y="231" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Measurable Outcomes: Faster Delivery · Higher Quality · Self-Service AI</text>
+
+            <path d="M100 82 L155 114" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M320 82 L265 114" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M210 176 L210 204" stroke="#22d3ee" stroke-width="1.8"/>
+          </svg>
+          <div class="diagram-caption">Production RAG knowledge agents, reusable engineering skills &amp; governed AI adoption</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="workshops" class="section" style="padding-top: 1rem;">
+      <div class="section-head">
+        <div class="section-kicker">Professional Instructor &amp; Executive Facilitator</div>
+        <h2>AI Workshops, Leadership Briefings &amp; Enablement</h2>
+        <p>Years of continuous instructing experience—from Deloitte Israel and Deloitte University (Dallas, TX) through Abra Microsoft Solutions and ZIM—translating emerging AI and data technologies into practical daily execution.</p>
+      </div>
+      <div class="workshop-grid">
+        <div class="card">
+          <div class="card-meta">Engineering &amp; Tech Teams</div>
+          <h3>AI for Software &amp; Data Development</h3>
+          <p>Hands-on workshops introducing coding agents, multi-agent workflows, reusable engineering skills, automated code review, and quality guardrails that lift velocity without sacrificing rigor.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Executives &amp; Business Leaders</div>
+          <h3>AI-Driven Business Process Consulting</h3>
+          <p>Executive briefings and practical working sessions helping leadership identify high-ROI automation opportunities, redesign operational workflows, and govern responsible AI adoption.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Global Analyst Communities</div>
+          <h3>Microsoft Fabric, Copilot &amp; Analytics</h3>
+          <p>Structured training programs closing the analytics gap—teaching business-unit analysts and consultants to build governed data models and leverage Fabric and Microsoft Copilot daily.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section" style="padding-top: 1rem;">
+      <div class="section-head">
+        <div class="section-kicker">Technical &amp; Business Breadth</div>
+        <h2>Core Capabilities</h2>
+      </div>
+      <div class="cap-grid">
+        <div class="card">
+          <h3>Cloud Data Platforms &amp; Lakehouse</h3>
+          <p>Microsoft Fabric (OneLake, Delta Lake, Direct Lake, Materialized Lake Views, Eventhouse/KQL, Power BI), Azure (Databricks, Data Factory, Synapse, SQL, PaaS, Entra SSO), Snowflake, GCP &amp; AWS.</p>
+        </div>
+        <div class="card">
+          <h3>Agentic AI &amp; Engineering Automation</h3>
+          <p>Coding agents, multi-agent engineering workflows, RAG &amp; semantic search, persistent memory, full-stack ERP &amp; web architecture, RBAC, automated code review, GitHub &amp; Azure DevOps CI/CD.</p>
+        </div>
+        <div class="card">
+          <h3>Presales, Architecture &amp; Delivery</h3>
+          <p>Enterprise discovery, solution blueprints, technical POCs &amp; benchmarks, capacity sizing, SOWs, effort estimation, phased migration roadmaps, and cross-functional stakeholder alignment.</p>
+        </div>
+        <div class="card">
+          <h3>Risk, Governance &amp; Credentials</h3>
+          <p>CISA® (Certified Information Systems Auditor), PMI-RMP® (Risk Management), MBA (IDC Herzliya), BA Economics &amp; Management (Technion), Accredited Deloitte University Facilitator.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" style="padding-top: 1rem;">
+      <div class="cta-band">
+        <h2>Let's Talk Architecture, AI or Advisory</h2>
+        <p>Open to senior Data &amp; AI Solutions Architect, Data Platform Leadership, and Forward Deployed roles in Israel (Hybrid / Remote) and EMEA Remote.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:alonl@gmx.com">Email alonl@gmx.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/levyalon" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <a class="btn btn-ghost" href="assets/Alon-Levy-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <a class="btn btn-ghost" href="assets/Alon-Levy-Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Alon Levy · Alonei Abba, Israel · +972-54-262-0970</span>
+    <span>All case studies anonymized · Past 12 months highlights</span>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.case-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
